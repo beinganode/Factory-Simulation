@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Process Analysis &amp; OM Manual</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--amber:#d97706;--amber-light:#f59e0b;--amber-glow:rgba(217,119,6,.12);--bg:#f3f4f6;--bg2:#fff;--bg3:#e5e7eb;--border:#d1d5db;--border-hover:#9ca3af;--green:#16a34a;--green-bg:rgba(22,163,74,.1);--red:#dc2626;--red-bg:rgba(220,38,38,.1);--purple:#7c3aed;--blue:#2563eb;--txt:#1f2937;--txt2:#6b7280;--muted:#9ca3af;--font:'Inter',sans-serif;--mono:'JetBrains Mono',monospace;--r:12px;--shadow:0 1px 3px rgba(0,0,0,.08);--shadow-lg:0 4px 16px rgba(0,0,0,.1);--t:.2s ease}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);font-size:16px;line-height:1.6}
+::selection{background:var(--amber);color:#fff}
+.container{max-width:960px;margin:0 auto;padding:2rem 1.5rem}
+h1{font-size:1.75rem;font-weight:800;color:var(--txt);margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+h1 span{background:var(--amber);color:#fff;font-size:.8rem;padding:.15rem .6rem;border-radius:20px;font-weight:600}
+.subtitle{color:var(--txt2);font-size:.95rem;margin-bottom:2rem;border-bottom:2px solid var(--border);padding-bottom:.75rem}
+h2{font-size:1.2rem;font-weight:700;color:var(--amber);margin-top:2rem;margin-bottom:.6rem;padding-bottom:.35rem;border-bottom:1px solid var(--border)}
+h3{font-size:1rem;font-weight:700;color:var(--txt);margin-top:1.5rem;margin-bottom:.4rem}
+h4{font-size:.9rem;font-weight:700;color:var(--txt2);margin-top:1.2rem;margin-bottom:.3rem}
+p{font-size:.9rem;color:var(--txt2);margin-bottom:.6rem;line-height:1.6}
+ul,ol{padding-left:1.5rem;margin-bottom:.6rem}
+li{font-size:.88rem;color:var(--txt2);margin-bottom:.25rem;line-height:1.5}
+b,strong{color:var(--txt)}
+code{font-family:var(--mono);font-size:.82rem;background:var(--bg3);padding:.1rem .3rem;border-radius:4px;color:var(--amber)}
+.formula{background:var(--bg2);border:1px solid var(--amber);border-radius:8px;padding:.5rem .7rem;margin:.5rem 0;font:.82rem/1.4 var(--mono);color:var(--amber);text-align:center}
+.key-concept{background:var(--amber-glow);border:1px solid var(--amber);border-radius:8px;padding:.6rem;margin:.5rem 0;font:.85rem/1.4 var(--font);color:var(--txt)}
+.example{background:var(--bg2);border-left:4px solid var(--amber);border-radius:0 8px 8px 0;padding:.5rem .7rem;margin:.5rem 0;font:.85rem/1.4 var(--font);color:var(--txt2)}
+.callout{background:var(--blue);color:#fff;border-radius:8px;padding:.55rem .7rem;margin:.5rem 0;font:.85rem/1.4 var(--font)}
+.callout b{color:#fff}
+table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.85rem}
+th{background:var(--bg3);color:var(--txt);font-weight:700;text-align:left;padding:.4rem .6rem;border:1px solid var(--border)}
+td{padding:.35rem .6rem;border:1px solid var(--border);color:var(--txt2)}
+tr:nth-child(even){background:var(--bg)}
+.toc{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:1rem;margin-bottom:1.5rem}
+.toc h3{margin-top:0;color:var(--amber)}
+.toc ol{margin:0}
+.toc a{color:var(--blue);text-decoration:none;font-size:.85rem}
+.toc a:hover{text-decoration:underline}
+.equation{background:var(--bg3);border-radius:6px;padding:.35rem .6rem;margin:.3rem 0;font:.85rem/1 var(--mono);color:var(--txt);text-align:center}
+.fig-placeholder{background:var(--bg2);border:2px dashed var(--border);border-radius:10px;padding:1.5rem;text-align:center;color:var(--muted);font-size:.85rem;margin:.5rem 0}
+.quiz-box{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:.75rem;margin:.5rem 0}
+.quiz-box .q{font-weight:600;color:var(--txt);font-size:.85rem;margin-bottom:.25rem}
+.quiz-box .a{font-size:.82rem;color:var(--txt2)}
+.nav-bar{background:var(--bg2);border-bottom:1px solid var(--border);padding:.6rem 1rem;display:flex;align-items:center;gap:.5rem;position:sticky;top:0;z-index:100}
+.nav-bar a{color:var(--blue);text-decoration:none;font-size:.82rem;font-weight:600}
+.nav-bar a:hover{text-decoration:underline}
+.nav-bar .spacer{flex:1}
+@media(max-width:700px){.container{padding:1rem}}
+</style>
+</head>
+<body>
+<div class="nav-bar"><a href="index.html">🏭 Factory Sim</a><span style="color:var(--muted)">|</span><strong style="font-size:.85rem;color:var(--txt)">Process Analysis &amp; OM Manual</strong><span class="spacer"></span><a href="#toc">Table of Contents</a></div>
+<div class="container">
+
+<h1>📖 Process Analysis &amp; Operations Management <span>Part I</span></h1>
+<p class="subtitle">Comprehensive reference covering the fundamental concepts of process analysis, queueing theory, bottleneck management, and simulation-based experimentation used in Operations Management and Supply Chain Management education.</p>
+
+<div class="toc" id="toc">
+<h3>📑 Table of Contents</h3>
+<ol>
+<li><a href="#ch1">Introduction to Process Analysis</a></li>
+<li><a href="#ch2">Process Types &amp; the Product-Process Matrix</a></li>
+<li><a href="#ch3">Process Flow Diagrams &amp; Blueprinting</a></li>
+<li><a href="#ch4">Capacity Analysis &amp; Throughput</a></li>
+<li><a href="#ch5">Bottleneck Analysis &amp; Theory of Constraints</a></li>
+<li><a href="#ch6">Little's Law — The Fundamental Relationship</a></li>
+<li><a href="#ch7">Queueing Theory &amp; Variability</a></li>
+<li><a href="#ch8">Parallel Stations &amp; Parallel Machines</a></li>
+<li><a href="#ch9">Push vs Pull (CONWIP) Systems</a></li>
+<li><a href="#ch10">Blocking, Starvation &amp; Buffer Management</a></li>
+<li><a href="#ch11">Performance Metrics: Service Level, Fill Rate, WIP</a></li>
+<li><a href="#ch12">Cost Analysis &amp; Profit Optimization</a></li>
+<li><a href="#ch13">Discrete-Event Simulation Fundamentals</a></li>
+<li><a href="#ch14">Demand Distributions &amp; Variability Modeling</a></li>
+<li><a href="#ch15">Design of Experiments &amp; What-If Analysis</a></li>
+<li><a href="#ch16">Key Formulas Reference</a></li>
+<li><a href="#ch17">Glossary of Terms</a></li>
+<li><a href="#ch18">Further Reading &amp; References</a></li>
+</ol>
+</div>
+
+<!-- Chapter 1 -->
+<h2 id="ch1">1. Introduction to Process Analysis</h2>
+<p>Process analysis is the systematic study of business processes to understand how work flows through a system, identify constraints, and evaluate performance. It is the foundation of Operations Management (OM) and Supply Chain Management (SCM).</p>
+<h3>What is a Process?</h3>
+<p>A <b>process</b> is a set of activities that transform inputs into outputs using resources (labor, equipment, materials). Examples include manufacturing assembly lines, hospital emergency rooms, call centers, software development workflows, and logistics networks.</p>
+<h3>Key Questions Process Analysis Answers</h3>
+<ul>
+<li>What is the maximum output rate (throughput) of this process?</li>
+<li>Where is the bottleneck? What limits the system's capacity?</li>
+<li>How long does it take for a unit to flow through the system (lead time)?</li>
+<li>How much work-in-process (WIP) accumulates?</li>
+<li>What happens if we add capacity, change staffing, or modify the layout?</li>
+<li>How does variability affect performance?</li>
+</ul>
+<h3>The Three Key Metrics</h3>
+<table>
+<tr><th>Metric</th><th>Definition</th><th>Units</th><th>Symbol</th></tr>
+<tr><td>Throughput</td><td>Output rate of the process</td><td>units / time</td><td>TH or λ</td></tr>
+<tr><td>Cycle Time</td><td>Time between consecutive units leaving the process</td><td>time / unit</td><td>CT</td></tr>
+<tr><td>Lead Time</td><td>Total time a unit spends in the system</td><td>time</td><td>LT or W</td></tr>
+<tr><td>Work-In-Process</td><td>Number of units currently in the system</td><td>units</td><td>WIP or L</td></tr>
+<tr><td>Utilization</td><td>Fraction of time a resource is busy</td><td>%</td><td>ρ (rho)</td></tr>
+<tr><td>Capacity</td><td>Maximum output rate under ideal conditions</td><td>units / time</td><td>C</td></tr>
+</table>
+<div class="key-concept">💡 <b>Fundamental Principle:</b> The throughput of any process cannot exceed the capacity of its bottleneck. All improvement efforts should focus on the bottleneck first (Theory of Constraints).</div>
+
+<!-- Chapter 2 -->
+<h2 id="ch2">2. Process Types &amp; the Product-Process Matrix</h2>
+<p>Processes are classified along a continuum from low-volume/high-variety to high-volume/low-variety. The <b>Product-Process Matrix</b> (Hayes &amp; Wheelwright, 1979) maps product characteristics to appropriate process types.</p>
+<h3>Five Process Types</h3>
+<table>
+<tr><th>Type</th><th>Volume</th><th>Variety</th><th>Example</th><th>Key Characteristics</th></tr>
+<tr><td><b>Project</b></td><td>Very low</td><td>Very high</td><td>Construction, film production</td><td>Unique, long duration, complex coordination</td></tr>
+<tr><td><b>Job Shop</b></td><td>Low</td><td>High</td><td>Custom machine shop, print shop</td><td>Flexible routing, general-purpose equipment, skilled workers</td></tr>
+<tr><td><b>Batch</b></td><td>Medium</td><td>Medium</td><td>Bakery, pharmaceuticals, clothing</td><td>Products made in batches, setup time between batches</td></tr>
+<tr><td><b>Assembly Line</b></td><td>High</td><td>Low</td><td>Automotive, electronics, appliances</td><td>Sequential stations, balanced line, dedicated equipment</td></tr>
+<tr><td><b>Continuous Flow</b></td><td>Very high</td><td>None</td><td>Oil refining, chemical processing</td><td>Fully automated, 24/7 operation, highly standardized</td></tr>
+</table>
+<div class="key-concept">💡 As you move from Job Shop to Continuous Flow, fixed costs increase but variable costs per unit decrease. The "factory simulator" in this package focuses primarily on <b>assembly line</b> and <b>batch</b> process types.</div>
+<h3>Product-Process Matrix Implications</h3>
+<ul>
+<li><b>Misalignment</b> between product and process type causes inefficiency. A high-volume product running through a job shop will be too expensive; a low-volume custom product on an assembly line will have excessive downtime.</li>
+<li>The matrix is dynamic — as products mature and volumes increase, the process should evolve (e.g., from job shop to batch to assembly line).</li>
+<li>Modern manufacturing uses <b>flexible manufacturing systems</b> and <b>reconfigurable layouts</b> to handle medium variety at medium-to-high volume.</li>
+</ul>
+
+<!-- Chapter 3 -->
+<h2 id="ch3">3. Process Flow Diagrams &amp; Blueprinting</h2>
+<p>A <b>Process Flow Diagram</b> (PFD) visually represents the sequence of activities, buffering points, and decision points in a process. It is the first step in any process analysis.</p>
+<h3>Standard Notation</h3>
+<ul>
+<li><b>Rectangles</b> (or boxes) — Process steps / operations / stations</li>
+<li><b>Triangles</b> — Inventory / buffer / queue storage</li>
+<li><b>Arrows</b> — Flow of materials or information</li>
+<li><b>Circles</b> — Inspection / quality check points</li>
+<li><b>Diamonds</b> — Decision points</li>
+</ul>
+<h3>Blueprint Features in the Simulator</h3>
+<p>The Factory Blueprint in the simulator follows PFD conventions:</p>
+<ul>
+<li>The first slot is the <b>Source</b> (order intake) — where demand enters the system</li>
+<li>Intermediate slots contain <b>Process Stations</b> (⚙️), <b>Inventory Buffers</b> (📦), or <b>Parallel Groups</b> (🔀)</li>
+<li>The last slot is the <b>Sink</b> (shipping) — where completed orders exit</li>
+<li>Arrows between slots indicate material flow direction (left to right)</li>
+<li>Empty slots can accept drag-and-drop items from the palette</li>
+</ul>
+<div class="example"><b>Example PFD:</b> Raw Materials → Prep (⚙️) → Buffer (📦) → Assembly (⚙️) → QC (⚙️) → Pack (⚙️) → Shipping. Each station has a queue (invisible buffer) for orders waiting to be processed.</div>
+<h3>Value Stream Mapping</h3>
+<p><b>Value Stream Mapping (VSM)</b> extends PFD by adding information flow, lead time data, and value-added vs. non-value-added time. In the simulator, value-added time is processing time; non-value-added time is waiting time (queue + buffer delays). The lead time histogram shows the distribution of total time orders spend in the system.</p>
+
+<!-- Chapter 4 -->
+<h2 id="ch4">4. Capacity Analysis &amp; Throughput</h2>
+<p><b>Capacity</b> is the maximum output rate a process can achieve under normal operating conditions. <b>Throughput</b> is the actual output rate.</p>
+<h3>Computing Station Capacity</h3>
+<div class="formula">Station Capacity = (Number of Machines × Workers per Machine) / Cycle Time per Unit</div>
+<p>Where <b>Cycle Time</b> is the processing time converted to days (hours ÷ working hours per day).</p>
+<div class="example"><b>Example:</b> A station with 3 machines, each with 2 workers, processing time = 2 hours, working day = 8 hours.<br>
+Cycle Time = 2h ÷ 8h/d = 0.25 days.<br>
+Capacity = (3 × 2) / 0.25 = 24 orders per day (theoretical maximum).</div>
+<h3>System Throughput</h3>
+<div class="formula">System Throughput ≤ Min(Station Capacity across all stations)</div>
+<p>The system's throughput is constrained by its <b>bottleneck</b> — the station with the lowest capacity (highest utilization).</p>
+<h3>Utilization</h3>
+<div class="formula">Utilization (ρ) = (Arrival Rate × Cycle Time) / Capacity</div>
+<p>Utilization measures how busy a resource is. Key thresholds:</p>
+<ul>
+<li>ρ &lt; 60%: Underutilized (excess capacity, low risk)</li>
+<li>60% ≤ ρ &lt; 85%: Normal operating range</li>
+<li>85% ≤ ρ &lt; 95%: Near-bottleneck (high risk of queues building)</li>
+<li>ρ ≥ 95%: Critical — bottleneck likely causing delays and lost orders</li>
+</ul>
+<div class="key-concept">💡 <b>Important:</b> Utilization above 85% in a stochastic system (with variability) leads to exponentially growing queue lengths. This is a key insight from queueing theory (see Chapter 7).</div>
+
+<!-- Chapter 5 -->
+<h2 id="ch5">5. Bottleneck Analysis &amp; Theory of Constraints</h2>
+<p>The <b>bottleneck</b> is the resource with the lowest capacity in the process. It limits the entire system's throughput. The <b>Theory of Constraints (TOC)</b>, developed by Eliyahu Goldratt, provides a systematic approach to managing bottlenecks.</p>
+<h3>The Five Focusing Steps (TOC)</h3>
+<ol>
+<li><b>Identify</b> the bottleneck (station with highest utilization or longest queue)</li>
+<li><b>Exploit</b> the bottleneck (ensure it never starves; minimize downtime; process only quality work)</li>
+<li><b>Subordinate</b> all other decisions to the bottleneck (pace the entire system to the bottleneck's rhythm)</li>
+<li><b>Elevate</b> the bottleneck (add capacity — more machines, workers, overtime, or process improvement)</li>
+<li><b>Repeat</b> (once the bottleneck is broken, a new bottleneck emerges elsewhere)</li>
+</ol>
+<div class="example"><b>Example from the simulator:</b> Load the "Bottleneck" preset. Station "Paint⚠️" will have much higher utilization than others. The system throughput will be limited by Paint's capacity. Adding a second machine to Paint (elevate) will increase throughput until a new bottleneck emerges (e.g., Assembly or Prep).</div>
+<h3>Measuring Bottleneck Utilization</h3>
+<p>In the simulator, each station reports its average utilization over the simulation period. The station with the highest utilization is flagged as the bottleneck. The <b>Bottleneck &amp; Heatmap</b> chart tab shows a color-coded comparison:</p>
+<ul>
+<li><span style="color:var(--green)">🟢 Green</span>: Utilization &lt; 55% (smooth operation)</li>
+<li><span style="color:var(--amber)">🟠 Amber</span>: 55-85% (moderate load)</li>
+<li><span style="color:var(--red)">🔴 Red</span>: ≥ 85% (bottleneck risk)</li>
+</ul>
+<div class="callout"><b>Key Insight:</b> Improving non-bottleneck stations does NOT increase system throughput. It only increases WIP and costs. Always focus improvement on the bottleneck first.</div>
+
+<!-- Chapter 6 -->
+<h2 id="ch6">6. Little's Law — The Fundamental Relationship</h2>
+<p><b>Little's Law</b> is one of the most fundamental and robust laws in operations management and queueing theory. It relates three key metrics:</p>
+<div class="formula">L = λ × W</div>
+<p>Where:</p>
+<ul>
+<li><b>L</b> = Average number of units in the system (WIP)</li>
+<li><b>λ</b> = Throughput (arrival rate in steady state)</li>
+<li><b>W</b> = Average time a unit spends in the system (Lead Time)</li>
+</ul>
+<h3>Properties of Little's Law</h3>
+<ul>
+<li>It applies to any stable system (steady state), regardless of the underlying distributions</li>
+<li>It is independent of the arrival process, service time distribution, and queueing discipline</li>
+<li>It can be applied to any subsystem (e.g., a single queue, a station, the entire factory)</li>
+<li>If you know any two of the three metrics, you can compute the third</li>
+</ul>
+<h3>Applications</h3>
+<ul>
+<li><b>Lead Time Calculation:</b> LT = WIP / Throughput. If you know average WIP and throughput, you can estimate lead time.</li>
+<li><b>WIP Projection:</b> WIP = Throughput × Lead Time. Given target throughput and lead time, compute required WIP.</li>
+<li><b>Throughput Estimation:</b> TH = WIP / Lead Time. Given average WIP and lead time, compute throughput.</li>
+</ul>
+<div class="example"><b>Example from the simulator:</b> After running a simulation, the Summary tab shows: Throughput = 3.5/d, Avg Lead Time = 2.1d, Avg WIP = 7.35. Little's Law: 3.5 × 2.1 = 7.35 ✓. The simulator verifies this relationship after every run.</div>
+<div class="key-concept">💡 <b>Managerial Insight:</b> To reduce lead time by half, you must either reduce WIP by half or double throughput. Reducing WIP (e.g., by switching from Push to Pull/CONWIP) is often easier and cheaper than increasing throughput (which requires capital investment).</div>
+
+<!-- Chapter 7 -->
+<h2 id="ch7">7. Queueing Theory &amp; Variability</h2>
+<p>Queueing theory provides mathematical models for predicting queue lengths, waiting times, and utilization in systems with variability. The simulator uses discrete-event simulation rather than closed-form queueing formulas, which allows for more realistic modeling (finite queues, multiple servers, arbitrary distributions).</p>
+<h3>The M/M/1 Queue (Single Server, Poisson Arrivals, Exponential Service)</h3>
+<p>The simplest queueing model provides analytical formulas that illustrate key relationships:</p>
+<div class="formula">Average Queue Length = ρ² / (1 − ρ)</div>
+<div class="formula">Average Wait Time = ρ / (μ × (1 − ρ))</div>
+<p>Where ρ = λ/μ (utilization), λ = arrival rate, μ = service rate.</p>
+<h3>Critical Insight: The Nonlinear Relationship</h3>
+<p>Queue length grows <b>nonlinearly</b> with utilization:</p>
+<table>
+<tr><th>Utilization (ρ)</th><th>Avg Queue Length (M/M/1)</th><th>Interpretation</th></tr>
+<tr><td>50%</td><td>0.5</td><td>Almost no waiting</td></tr>
+<tr><td>70%</td><td>1.63</td><td>Noticeable queues</td></tr>
+<tr><td>85%</td><td>4.81</td><td>Significant queues</td></tr>
+<tr><td>90%</td><td>8.10</td><td>Large queues</td></tr>
+<tr><td>95%</td><td>18.05</td><td>Very large queues</td></tr>
+<tr><td>98%</td><td>48.02</td><td>System near instability</td></tr>
+</table>
+<p>When utilization exceeds 85%, queue lengths increase dramatically. A small increase in utilization at high levels causes a disproportionately large increase in WIP and lead time.</p>
+<h3>Sources of Variability</h3>
+<ul>
+<li><b>Arrival variability:</b> Orders arrive at random times (modeled as Poisson process or other distributions)</li>
+<li><b>Service time variability:</b> Processing times vary (modeled as triangular distribution: min-mode-max)</li>
+<li><b>Batch sizes:</b> Orders may arrive in batches of varying sizes</li>
+<li><b>Product mix:</b> Different products have different processing requirements</li>
+</ul>
+<h3>Impact of Variability on Performance</h3>
+<p>According to <b>Kingman's approximation</b> for a G/G/1 queue:</p>
+<div class="formula">E[W] ≈ (ρ / (1 − ρ)) × ((Ca² + Cs²) / 2) × Service Time</div>
+<p>Where Ca² and Cs² are the squared coefficients of variation for inter-arrival and service times. Higher variability (larger Ca² or Cs²) leads to longer waiting times — even at the same utilization level.</p>
+<div class="key-concept">💡 <b>Practical Implication:</b> Reducing variability (standardizing processes, leveling demand) reduces queue lengths and lead times without adding capacity. This is the basis of Lean Operations and Six Sigma.</div>
+
+<!-- Chapter 8 -->
+<h2 id="ch8">8. Parallel Stations &amp; Parallel Machines</h2>
+<p>Parallelism is a key strategy for increasing capacity and improving flow in production systems. The simulator supports two types of parallelism:</p>
+<h3>Parallel Machines (within a station)</h3>
+<p>A single Process Station can contain multiple identical machines operating in parallel. Orders in the station's queue are dispatched to the first available machine.</p>
+<ul>
+<li><b>Capacity:</b> Machines × Workers per machine × (1 / Cycle Time)</li>
+<li><b>Example:</b> A "Paint" station with 3 machines, 1 worker each, 2h processing time, 8h workday: Capacity = 3 × 1 / 0.25 = 12 orders/day</li>
+<li><b>Adding machines</b> directly increases station capacity and reduces queue length</li>
+</ul>
+<h3>Parallel Stations (groups)</h3>
+<p>A <b>Parallel Station Group</b> contains multiple independent stations operating side by side. Orders from the previous stage are distributed using <b>shortest-queue routing</b> (load balancing).</p>
+<ul>
+<li>Each station in the group is independently configurable (different names, machines, processing times)</li>
+<li>All stations in the group feed into the same downstream stage</li>
+<li>Parallel groups model: multiple production lines, redundant processing cells, duplicate workstations</li>
+</ul>
+<div class="example"><b>Experiment:</b> Compare a single station with 2 machines vs. a parallel group with 2 single-machine stations. Both have the same total capacity, but performance may differ due to independent queueing dynamics.</div>
+<h3>When to Use Parallelism</h3>
+<ul>
+<li>When the bottleneck station cannot keep up with demand</li>
+<li>When you need redundancy for reliability</li>
+<li>When processing different product types simultaneously</li>
+<li>When a single high-speed machine is too expensive compared to multiple slower machines</li>
+</ul>
+
+<!-- Chapter 9 -->
+<h2 id="ch9">9. Push vs Pull (CONWIP) Systems</h2>
+<p>The way orders are released into the production system has profound effects on WIP, lead time, and throughput.</p>
+<h3>Push System</h3>
+<ul>
+<li>Orders enter the system immediately upon arrival</li>
+<li>Simple to implement; no control mechanism needed</li>
+<li>Can create excessive WIP, long lead times, and high holding costs</li>
+<li>In high-variability environments, push systems amplify variation (the <b>bullwhip effect</b>)</li>
+<li>Analogous to Make-to-Stock (MTS) production</li>
+</ul>
+<h3>Pull System (CONWIP — Constant Work-In-Process)</h3>
+<ul>
+<li>New orders enter only when total WIP in the system falls below a set limit (the CONWIP cap)</li>
+<li>Keeps WIP bounded by design</li>
+<li>Reduces lead times and holding costs</li>
+<li>May reduce throughput if the WIP limit is set too tight (starvation of bottleneck)</li>
+<li>Analogous to Make-to-Order (MTO) or Kanban systems</li>
+</ul>
+<h3>Choosing the Right WIP Limit</h3>
+<p>The optimal WIP limit balances throughput against WIP cost. Key considerations:</p>
+<ul>
+<li>If WIP limit is too low: Bottleneck may starve, reducing throughput below demand</li>
+<li>If WIP limit is too high: System behaves like Push (high WIP, long lead times)</li>
+<li>The <b>Critical WIP</b> (WIP₀) is the minimum WIP needed to achieve maximum throughput: WIP₀ = Bottleneck Cycle Time × Throughput</li>
+<li>A good starting point for the CONWIP limit is 2-3× the critical WIP</li>
+</ul>
+<div class="example"><b>Experiment:</b> Run the same factory layout with Push, then switch to Pull with WIP cap = 8. Compare profit, lead time, service level, and WIP. Push will typically have higher throughput but much higher WIP and holding costs.</div>
+
+<!-- Chapter 10 -->
+<h2 id="ch10">10. Blocking, Starvation &amp; Buffer Management</h2>
+<p>In serial production systems, stations interact through the flow of materials. Two phenomena disrupt smooth flow:</p>
+<h3>Blocking</h3>
+<p>A station is <b>blocked</b> when it has completed processing a unit but cannot pass it downstream because the next station's queue or buffer is full. The completed unit remains on the machine, preventing it from processing the next order.</p>
+<ul>
+<li>Blocking reduces effective capacity at the blocked station</li>
+<li>Blocking propagates upstream (a blocked station prevents its upstream station from passing work forward)</li>
+<li>Blocking is more common with <b>limited buffer space</b> between stations</li>
+</ul>
+<h3>Starvation</h3>
+<p>A station is <b>starved</b> when it has no work to process because upstream stations or buffers are empty.</p>
+<ul>
+<li>Starvation reduces utilization of downstream capacity</li>
+<li>Starvation is more likely when the bottleneck is upstream (bottleneck can't keep up)</li>
+<li>Starved time = lost capacity that cannot be recovered</li>
+</ul>
+<h3>Buffer Management</h3>
+<p>Buffers (inventory between stations) serve to decouple operations and reduce blocking/starvation:</p>
+<ul>
+<li><b>Smaller buffers:</b> Lower holding costs, but more blocking/starvation, lower throughput</li>
+<li><b>Larger buffers:</b> Higher holding costs, but smoother flow, higher throughput (up to a point)</li>
+<li>The <b>optimal buffer size</b> balances throughput gain against holding cost</li>
+<li>Buffers are most important <b>before the bottleneck</b> (to prevent starvation) and <b>after the bottleneck</b> (to prevent blocking)</li>
+</ul>
+<div class="key-concept">💡 <b>Rule of thumb:</b> Place larger buffers before bottleneck stations. The bottleneck should never starve. After the bottleneck, buffers protect against downstream disruptions.</div>
+
+<!-- Chapter 11 -->
+<h2 id="ch11">11. Performance Metrics: Service Level, Fill Rate, WIP</h2>
+<h3>Service Level</h3>
+<div class="formula">Service Level = Completed Orders / Arrived Orders × 100%</div>
+<p>Measures the fraction of orders that are fully processed and shipped. A low service level indicates the system cannot keep up with demand.</p>
+<ul>
+<li>Target: ≥ 95% for most commercial operations</li>
+<li>Below 90% indicates significant capacity shortage</li>
+<li>Improving bottleneck capacity is the primary lever</li>
+</ul>
+<h3>Fill Rate</h3>
+<div class="formula">Fill Rate = (Arrived − Lost) / Arrived × 100%</div>
+<p>Measures the fraction of orders that are not lost to timeout. Lost orders incur a penalty cost.</p>
+<ul>
+<li>Fill Rate ≥ Service Level (completed orders are a subset of non-lost orders)</li>
+<li>Improving fill rate requires reducing backlog wait times (more capacity, longer timeout)</li>
+</ul>
+<h3>WIP (Work-In-Process)</h3>
+<p>Time-weighted average number of units in the system (queues + being processed). The simulator computes this accurately using the integral of WIP(t) over time.</p>
+<ul>
+<li>High WIP = long lead times (Little's Law), high holding costs</li>
+<li>Low WIP = risk of bottleneck starvation, low throughput</li>
+<li>Optimal WIP balances throughput and cost</li>
+</ul>
+<h3>Throughput</h3>
+<div class="formula">Throughput = Completed Orders / Simulation Time</div>
+<p>Measured in orders per day. Compare to arrival rate to assess capacity adequacy.</p>
+
+<!-- Chapter 12 -->
+<h2 id="ch12">12. Cost Analysis &amp; Profit Optimization</h2>
+<p>The simulator includes a comprehensive cost model that captures four cost categories.</p>
+<h3>Revenue</h3>
+<div class="formula">Revenue = Completed Orders × Revenue per Order</div>
+<h3>Cost Categories</h3>
+<table>
+<tr><th>Cost</th><th>Formula</th><th>Behavior</th></tr>
+<tr><td>Labor Cost</td><td>Total Workers × $/Worker/Day × Days</td><td>Fixed (based on staffing, not utilization)</td></tr>
+<tr><td>Holding Cost</td><td>Avg Queue Length × $/Unit/Day × Days</td><td>Variable (depends on WIP)</td></tr>
+<tr><td>Lost-Sale Cost</td><td>Lost Orders × Penalty per Order</td><td>Variable (depends on lost orders)</td></tr>
+</table>
+<div class="formula">Profit = Revenue − Labor Cost − Holding Cost − Lost-Sale Cost</div>
+<h3>The Optimizer</h3>
+<p>The built-in Optimizer searches for the optimal allocation of workers to machines that maximizes profit. It tests every combination of 1-3 workers per machine (exhaustive search) with multiple simulation trials per combination to account for stochastic variation.</p>
+<div class="key-concept">💡 <b>Trade-off:</b> Adding workers increases labor cost but increases throughput (more revenue) and reduces queues (lower holding cost). The optimizer finds the sweet spot where marginal revenue equals marginal cost.</div>
+
+<!-- Chapter 13 -->
+<h2 id="ch13">13. Discrete-Event Simulation Fundamentals</h2>
+<p>The simulator uses <b>discrete-event simulation (DES)</b> rather than continuous simulation. In DES, the state of the system changes only at discrete points in time (events), not continuously.</p>
+<h3>How the Simulation Engine Works</h3>
+<ol>
+<li><b>Event Queue:</b> A priority queue of future events sorted by time. Key events: arrivals, machine completions, timeouts.</li>
+<li><b>Event Loop:</b> The simulation repeatedly pops the next event from the queue, advances the clock, and processes the event.</li>
+<li><b>State Changes:</b> Events trigger state changes (e.g., order enters queue, machine starts/finishes, order leaves system).</li>
+<li><b>Statistics Collection:</b> After each event, the system state is recorded for time-weighted averaging.</li>
+<li><b>Termination:</b> Simulation stops when the specified number of days has elapsed.</li>
+</ol>
+<h3>Random Number Generation</h3>
+<ul>
+<li><b>Triangular Distribution:</b> Used for processing times. Parameters: min, mode (most likely), max. Represents realistic processing time variability.</li>
+<li><b>Exponential Distribution:</b> Used for inter-arrival times (Poisson process). Parameter: rate λ.</li>
+<li><b>Normal Distribution:</b> Available for demand modeling (professor controls). Box-Muller transform for generation.</li>
+</ul>
+<h3>Why Discrete-Event Simulation?</h3>
+<ul>
+<li>Handles complex interactions (blocking, starvation, parallel flows) that analytical models cannot</li>
+<li>Supports arbitrary distributions and process logic</li>
+<li>Provides transient and steady-state analysis</li>
+<li>Enables "what-if" experimentation without disrupting real operations</li>
+</ul>
+
+<!-- Chapter 14 -->
+<h2 id="ch14">14. Demand Distributions &amp; Variability Modeling</h2>
+<p>The simulator supports multiple demand arrival distributions, configurable through the <b>Professor Mode</b> (password protected).</p>
+<h3>Available Distributions</h3>
+<table>
+<tr><th>Distribution</th><th>Description</th><th>Parameters</th><th>Use Case</th></tr>
+<tr><td>Poisson (Exponential inter-arrival)</td><td>Memoryless arrivals; most common in queueing</td><td>Rate λ</td><td>Standard modeling, random arrivals</td></tr>
+<tr><td>Normal (truncated)</td><td>Symmetric arrivals with controlled variance</td><td>Mean μ, Std σ</td><td>Demand with predictable fluctuation</td></tr>
+<tr><td>Exponential</td><td>High variability arrivals</td><td>Rate λ</td><td>Highly unpredictable demand</td></tr>
+</table>
+<h3>Professor Mode: Hidden Parameters</h3>
+<p>Professor Mode allows educators to:</p>
+<ul>
+<li>Set the <b>true demand parameters</b> (mean, std dev, distribution shape)</li>
+<li>Display a <b>different value</b> on the student's arrival rate slider</li>
+<li>Challenge students to discover the true demand parameters through simulation</li>
+<li>Save configuration for reuse across sessions</li>
+</ul>
+
+<!-- Chapter 15 -->
+<h2 id="ch15">15. Design of Experiments &amp; What-If Analysis</h2>
+<p>The simulator is designed for systematic experimentation. Here are structured experiments to build intuition.</p>
+<h3>Experiment 1: Impact of Bottleneck Capacity</h3>
+<ol>
+<li>Load the <b>Bottleneck</b> preset (Paint station has 2h avg processing time)</li>
+<li>Run simulation and record throughput, WIP, lead time, profit</li>
+<li>Add a second machine to Paint station</li>
+<li>Run again — note throughput increase, WIP shift, profit change</li>
+<li>Add a third machine — observe diminishing returns</li>
+</ol>
+<h3>Experiment 2: Push vs Pull</h3>
+<ol>
+<li>Load the <b>4-Station Line</b> preset with Push enabled</li>
+<li>Run and record metrics</li>
+<li>Switch to Pull with WIP cap = 8</li>
+<li>Compare WIP (dramatically lower), lead time (lower), throughput (slightly lower or same), profit (likely higher)</li>
+<li>Vary the WIP cap (5, 10, 15, 20) and find the optimal setting</li>
+</ol>
+<h3>Experiment 3: Buffer Sizing</h3>
+<ol>
+<li>Place buffers between each station with limit = 2</li>
+<li>Run and observe blocking/starvation</li>
+<li>Increase buffers to 10, compare throughput and WIP</li>
+<li>Find the minimum buffer size that achieves max throughput</li>
+</ol>
+<h3>Experiment 4: Parallel Stations vs Parallel Machines</h3>
+<ol>
+<li>Create a station with 2 machines (1 worker each)</li>
+<li>Run and record throughput</li>
+<li>Replace with a parallel group of 2 single-machine stations</li>
+<li>Compare — which has lower WIP? Higher throughput?</li>
+</ol>
+<h3>Experiment 5: Working Hours Impact</h3>
+<ol>
+<li>Run with 8h/day (standard shift)</li>
+<li>Change to 12h/day (overtime) — compare throughput vs labor cost</li>
+<li>Change to 24h/day (continuous) — analyze profitability</li>
+</ol>
+
+<!-- Chapter 16 -->
+<h2 id="ch16">16. Key Formulas Reference</h2>
+<div class="formula">Station Capacity = Machines × Workers per Machine × (Working Hours/Day) / Processing Time (hours)</div>
+<div class="formula">Cycle Time = Processing Time (hours) / Working Hours Per Day</div>
+<div class="formula">System Throughput ≤ 1 / Bottleneck Cycle Time</div>
+<div class="formula">Utilization (ρ) = (Arrival Rate × Cycle Time) / Capacity</div>
+<div class="formula">WIP = Throughput × Lead Time (Little's Law)</div>
+<div class="formula">Avg Queue Length (M/M/1) = ρ² / (1 − ρ)</div>
+<div class="formula">Avg Wait Time (M/M/1) = ρ / (μ × (1 − ρ))</div>
+<div class="formula">Service Level = Completed / Arrived × 100%</div>
+<div class="formula">Fill Rate = (Arrived − Lost) / Arrived × 100%</div>
+<div class="formula">Profit = Revenue − Labor Cost − Holding Cost − Lost-Sale Cost</div>
+<div class="formula">Labor Cost = Total Workers × Labor Rate × Days</div>
+<div class="formula">Holding Cost = Avg Queue (all stations) × Holding Rate × Days</div>
+<div class="formula">Lost-Sale Cost = Lost Orders × Penalty</div>
+<div class="formula">Total Workers = Σ(Workers per Machine) across all stations</div>
+
+<!-- Chapter 17 -->
+<h2 id="ch17">17. Glossary of Terms</h2>
+<table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td>Backlog</td><td>Orders that have arrived but not yet been dispatched into the system</td></tr>
+<tr><td>Batch</td><td>Group of orders that arrive simultaneously (configurable min/max)</td></tr>
+<tr><td>Blocking</td><td>A station cannot release a completed unit because downstream is full</td></tr>
+<tr><td>Bottleneck</td><td>The station with the highest utilization; limits system throughput</td></tr>
+<tr><td>Buffer</td><td>Storage between stations that holds WIP to decouple operations</td></tr>
+<tr><td>Capacity</td><td>Maximum output rate under ideal conditions</td></tr>
+<tr><td>CONWIP</td><td>Constant Work-In-Process — a pull system that caps total WIP</td></tr>
+<tr><td>Cycle Time</td><td>Time between consecutive units exiting a station</td></tr>
+<tr><td>Discrete-Event Simulation</td><td>Simulation where state changes at discrete event times</td></tr>
+<tr><td>Fill Rate</td><td>Fraction of orders not lost (i.e., completed or still in system)</td></tr>
+<tr><td>Flow Time</td><td>Time from dispatch to completion (excludes backlog waiting)</td></tr>
+<tr><td>Holding Cost</td><td>Cost of keeping inventory in the system per unit per day</td></tr>
+<tr><td>Lead Time</td><td>Total time from arrival to completion</td></tr>
+<tr><td>Little's Law</td><td>WIP = Throughput × Lead Time (fundamental relationship)</td></tr>
+<tr><td>Lost Sale</td><td>An order that times out waiting in the backlog</td></tr>
+<tr><td>Parallel Machines</td><td>Multiple machines within a single station working concurrently</td></tr>
+<tr><td>Parallel Stations</td><td>Multiple independent stations operating at the same stage</td></tr>
+<tr><td>Push System</td><td>Orders enter immediately upon arrival; no WIP control</td></tr>
+<tr><td>Pull System</td><td>Orders enter only when WIP is below a limit</td></tr>
+<tr><td>Service Level</td><td>Fraction of orders that are completed</td></tr>
+<tr><td>Starvation</td><td>A station has no work because upstream cannot supply</td></tr>
+<tr><td>Throughput</td><td>Output rate (units completed per day)</td></tr>
+<tr><td>Time-Weighted Average</td><td>Average computed by integrating over time and dividing by total time</td></tr>
+<tr><td>Triangular Distribution</td><td>Distribution defined by min, mode, and max values</td></tr>
+<tr><td>Utilization (ρ)</td><td>Fraction of time a resource is busy processing</td></tr>
+<tr><td>WIP (Work-In-Process)</td><td>Units currently in the system (queues + in process)</td></tr>
+</table>
+
+<!-- Chapter 18 -->
+<h2 id="ch18">18. Further Reading &amp; References</h2>
+<h3>Books</h3>
+<ul>
+<li><b>The Goal</b> — Eliyahu Goldratt (Theory of Constraints, novel format)</li>
+<li><b>Operations Management</b> — Stevenson, Hojati, Cao (standard textbook)</li>
+<li><b>Factory Physics</b> — Hopp &amp; Spearman (advanced treatment of manufacturing systems)</li>
+<li><b>Lean Thinking</b> — Womack &amp; Jones (lean operations and value streams)</li>
+<li><b>Queueing Systems</b> — Kleinrock (comprehensive queueing theory reference)</li>
+</ul>
+<h3>Academic Papers &amp; Resources</h3>
+<ul>
+<li>Little, J.D.C. (1961). "A Proof for the Queuing Formula: L = λW." <i>Operations Research</i>, 9(3), 383-387.</li>
+<li>Hopp, W.J. &amp; Spearman, M.L. (2004). "To Pull or Not to Pull: What Is the Question?" <i>Manufacturing &amp; Service Operations Management</i>, 6(2), 133-148.</li>
+<li>Goldratt, E.M. (1988). "Computerized Shop Floor Scheduling." <i>International Journal of Production Research</i>, 26(3), 443-455.</li>
+</ul>
+<h3>Using This Simulator as a Teaching Tool</h3>
+<p>This simulator is designed to support experiential learning in Operations Management courses. Suggested classroom activities:</p>
+<ol>
+<li><b>Bottleneck Discovery:</b> Give students a factory layout with a hidden bottleneck. Have them run simulations to identify it.</li>
+<li><b>Little's Law Verification:</b> Run multiple scenarios and verify Little's Law holds.</li>
+<li><b>Push vs Pull Debate:</b> Divide class into teams arguing for push vs pull. Let them simulate to support their arguments.</li>
+<li><b>Professor Mode:</b> Set hidden demand parameters. Students must estimate them through simulation output analysis.</li>
+<li><b>Optimizer Analysis:</b> Compare the optimizer's recommendation to student intuition. Discuss when the optimizer works well and when it doesn't.</li>
+</ol>
+<div class="callout"><b>📖 Reference:</b> Part I of "OM &amp; SCM using Simulation" provides a comprehensive introduction to process analysis concepts that are directly implemented in this simulator. The 18 chapters of this manual correspond to the key topics covered in Part I of that textbook.</div>
+
+</div>
+</body>
+</html>
